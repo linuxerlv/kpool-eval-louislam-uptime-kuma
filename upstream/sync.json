@@ -1,0 +1,30 @@
+{
+  "upstream_repository": "louislam/uptime-kuma",
+  "fork_repository": "linuxerlv/kpool-eval-louislam-uptime-kuma",
+  "started_at": "2026-12-03T13:02:29.137133+00:00",
+  "cutoff": "2026-11-03T13:02:29.137133+00:00",
+  "consistency": "paginated_live_with_overlap",
+  "complete": true,
+  "streams": {
+    "open_activity": {
+      "complete": true,
+      "count": 882
+    },
+    "recent_closed_activity": {
+      "complete": true,
+      "count": 206
+    },
+    "recent_commits": {
+      "complete": true,
+      "count": 115
+    }
+  },
+  "errors": [],
+  "last_successful_cursor": null,
+  "default_branch": "master",
+  "upstream_head": "52ddb413e6c0b5420a39cb769081a6f64148dfb5",
+  "issues": 818,
+  "pull_requests": 270,
+  "cursor": "2026-12-03T13:02:29.137133+00:00",
+  "finished_at": "2026-12-03T13:03:13.389275+00:00"
+}
