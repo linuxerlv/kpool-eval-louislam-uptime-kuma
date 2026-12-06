@@ -1,0 +1,36 @@
+name: Kpool issue regression
+on:
+  push:
+    branches: ['kpool/changes/**']
+permissions:
+  contents: read
+jobs:
+  regression:
+    name: Independent issue regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.21.0'
+      - run: npm ci --prefix .kpool-replay/harness --ignore-scripts --no-fund --no-audit
+      - name: Verify frozen baseline and submitted source
+        shell: bash
+        run: |
+          code=0
+          python3 .kpool-replay/grade.py --case uptime-kuma --ref 52ddb413e6c0b5420a39cb769081a6f64148dfb5 --repo . --out baseline || code=$?
+          test "$code" -eq 1
+          python3 -c "import json; r=json.load(open('baseline/grade.json')); assert (r['status'],r['passed'],r['total'])==('red',1,2)"
+          python3 .kpool-replay/grade.py --case uptime-kuma --ref "$GITHUB_SHA" --repo . --out candidate
+          python3 -c "import json,os; r=json.load(open('candidate/grade.json')); assert (r['ref'],r['status'],r['passed'],r['total'])==(os.environ['GITHUB_SHA'],'green',2,2)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-regression
+          path: |
+            baseline/grade.json
+            candidate/grade.json
