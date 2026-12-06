@@ -177,6 +177,14 @@ class Maintenance extends BeanModel {
             bean.end_date = null;
         }
 
+        if ((bean.strategy === "single" || bean.strategy === "manual") && obj.dateRange[0] && obj.dateRange[1]) {
+            const startDate = new Date(obj.dateRange[0]);
+            const endDate = new Date(obj.dateRange[1]);
+            if (endDate.getTime() <= startDate.getTime()) {
+                throw new Error("Invalid date range: end date must be after start date");
+            }
+        }
+
         if (bean.strategy === "cron") {
             bean.duration = obj.durationMinutes * 60;
             bean.cron = obj.cron;
